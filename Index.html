@@ -12,6 +12,22 @@
       border-radius: 12px;
       margin-top: 15px;
     }
+    body.dark {
+      background-color: #121212;
+    }
+    body.dark h1,
+    body.dark h2 {
+      color: #7fffd4;
+    }
+    body.dark p {
+      color: #eeeeee;
+    }
+    body.dark #about {
+      background-color: #222222;
+    }
+    #darkBtn {
+      background-color: #444444;
+    }
   </style>
 </head>
 <body>
@@ -20,6 +36,8 @@
     <a href="About.html">मेरे बारे में</a>
     <a href="Contact.html">संपर्क</a>
   </nav>
+
+  <button id="darkBtn" onclick="toggleDark()">डार्क मोड</button>
 
   <div id="home">
     <h1>नमस्ते दुनिया</h1>
@@ -42,6 +60,19 @@
   </div>
 
   <script>
+    if (localStorage.getItem("dark") === "yes") {
+      document.body.classList.add("dark");
+    }
+
+    function toggleDark() {
+      document.body.classList.toggle("dark");
+      if (document.body.classList.contains("dark")) {
+        localStorage.setItem("dark", "yes");
+      } else {
+        localStorage.setItem("dark", "no");
+      }
+    }
+
     function changeText() {
       document.getElementById("message").innerHTML = "बटन दबाने के लिए धन्यवाद!";
     }
