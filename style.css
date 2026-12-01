@@ -3,12 +3,19 @@ body {
   font-family: Arial, sans-serif;
   text-align: center;
   padding: 40px;
+  margin: 0;
+}
+
+nav {
+  margin-bottom: 20px;
 }
 
 nav a {
   color: #1e90ff;
   font-size: 20px;
   margin: 10px;
+  text-decoration: none;
+  display: inline-block;
 }
 
 h1 {
@@ -19,15 +26,22 @@ h1 {
 p {
   color: #333333;
   font-size: 20px;
+  line-height: 1.6;
 }
 
 img {
   max-width: 100%;
+  height: auto;
   border-radius: 12px;
+}
+
+video {
+  max-width: 100%;
 }
 
 input, textarea {
   width: 80%;
+  box-sizing: border-box;
   font-size: 18px;
   padding: 10px;
   margin: 8px 0;
@@ -97,4 +111,37 @@ body.dark #about {
   font-size: 18px;
   padding: 10px 20px;
   margin: 10px;
+}
+
+/* फ़ोन के लिए (छोटी स्क्रीन) */
+@media (max-width: 600px) {
+  body {
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  p {
+    font-size: 18px;
+  }
+
+  nav a {
+    font-size: 18px;
+    margin: 6px;
+  }
+
+  input, textarea {
+    width: 95%;
+  }
+
+  button {
+    font-size: 18px;
+    padding: 10px 18px;
+  }
+
+  button:hover {
+    transform: none;
+  }
 }
