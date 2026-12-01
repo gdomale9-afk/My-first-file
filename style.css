@@ -72,3 +72,29 @@ button:hover {
 #about h2 {
   color: #ff7f50;
 }
+
+/* डार्क मोड */
+body.dark {
+  background-color: #121212;
+}
+
+body.dark h1,
+body.dark h2 {
+  color: #7fffd4;
+}
+
+body.dark p {
+  color: #eeeeee;
+}
+
+body.dark #about {
+  background-color: #222222;
+}
+
+#darkBtn {
+  background-color: #444444;
+  color: white;
+  font-size: 18px;
+  padding: 10px 20px;
+  margin: 10px;
+}
