@@ -8,18 +8,21 @@
 </head>
 <body>
   <nav>
-    <a href="Index.html">होम</a>
-    <a href="About.html">मेरे बारे में</a>
-    <a href="Contact.html">संपर्क</a>
+    <a href="index.html">होम</a>
+    <a href="about.html">मेरे बारे में</a>
+    <a href="contact.html">संपर्क</a>
   </nav>
 
+  <button id="darkBtn" onclick="toggleDark()">🌙 डार्क मोड</button>
+
   <h1>संपर्क करें</h1>
-  <input type="text" id="name" placeholder="अपना नाम लिखें"><br>
-  <input type="text" id="phone" placeholder="फ़ोन नंबर लिखें"><br>
-  <textarea id="msg" rows="4" placeholder="अपना संदेश लिखें"></textarea><br>
+  <input type="text" id="name" placeholder="आपका नाम">
+  <input type="text" id="phone" placeholder="फ़ोन नंबर (10 अंक)">
+  <textarea id="msg" rows="4" placeholder="आपका संदेश"></textarea>
   <button onclick="sendMessage()">भेजो</button>
   <p id="thanks"></p>
 
+  <script src="script.js"></script>
   <script>
     function sendMessage() {
       var name = document.getElementById("name").value.trim();
@@ -29,24 +32,24 @@
 
       if (name === "") {
         result.style.color = "red";
-        result.innerHTML = "कृपया अपना नाम लिखें।";
+        result.innerHTML = "कृपया अपना नाम लिखें";
         return;
       }
 
       if (phone.length !== 10 || isNaN(phone)) {
         result.style.color = "red";
-        result.innerHTML = "फ़ोन नंबर में ठीक 10 अंक होने चाहिए।";
+        result.innerHTML = "फ़ोन नंबर में ठीक 10 अंक होने चाहिए";
         return;
       }
 
       if (msg === "") {
         result.style.color = "red";
-        result.innerHTML = "कृपया अपना संदेश लिखें।";
+        result.innerHTML = "कृपया अपना संदेश लिखें";
         return;
       }
 
       result.style.color = "#2e8b57";
-      result.innerHTML = "धन्यवाद " + name + "! आपका संदेश मिल गया।";
+      result.innerHTML = "धन्यवाद " + name + ", आपका संदेश मिल गया!";
     }
   </script>
 </body>
