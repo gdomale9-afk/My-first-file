@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>टू-डू लिस्ट</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    ul {
+      list-style: none;
+      padding: 0;
+      max-width: 400px;
+      margin: 20px auto;
+    }
+    li {
+      background-color: #ffffff;
+      color: #333333;
+      font-size: 20px;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    li span {
+      cursor: pointer;
+      flex: 1;
+      text-align: left;
+    }
+    li span.done {
+      text-decoration: line-through;
+      color: #999999;
+    }
+    li button {
+      background-color: #e74c3c;
+      font-size: 16px;
+      padding: 6px 12px;
+    }
+    body.dark li {
+      background-color: #222222;
+      color: #eeeeee;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">होम</a>
+    <a href="about.html">मेरे बारे में</a>
+    <a href="contact.html">संपर्क</a>
+  </nav>
+
+  <button id="darkBtn" onclick="toggleDark()">🌙 डार्क मोड</button>
+
+  <h1>मेरी टू-डू लिस्ट</h1>
+  <input type="text" id="taskInput" placeholder="नया काम लिखो">
+  <br>
+  <button onclick="addTask()">जोड़ो</button>
+
+  <ul id="taskList"></ul>
+
+  <script src="script.js"></script>
+  <script>
+    var tasks = [];
+
+    try {
+      tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+    } catch (e) {
+      tasks = [];
+    }
+
+    function saveTasks() {
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+
+    function showTasks() {
+      var list = document.getElementById("taskList");
+      list.innerHTML = "";
+
+      for (let i = 0; i < tasks.length; i++) {
+        var li = document.createElement("li");
+
+        var span = document.createElement("span");
+        span.textContent = tasks[i].text;
+        if (tasks[i].done) {
+          span.className = "done";
+        }
+        span.addEventListener("click", function () {
+          tasks[i].done = !tasks[i].done;
+          saveTasks();
+          showTasks();
+        });
+
+        var del = document.createElement("button");
+        del.textContent = "हटाओ";
+        del.addEventListener("click", function () {
+          tasks.splice(i, 1);
+          saveTasks();
+          showTasks();
+        });
+
+        li.appendChild(span);
+        li.appendChild(del);
+        list.appendChild(li);
+      }
+    }
+
+    function addTask() {
+      var input = document.getElementById("taskInput");
+      var text = input.value.trim();
+
+      if (text === "") {
+        return;
+      }
+
+      tasks.push({ text: text, done: false });
+      saveTasks();
+      input.value = "";
+      showTasks();
+    }
+
+    showTasks();
+  </script>
+</body>
+</html>
