@@ -32,10 +32,25 @@
       text-decoration: line-through;
       color: #999999;
     }
+    li span.important {
+      color: #e74c3c;
+      font-weight: bold;
+    }
+    li input {
+      flex: 1;
+      width: auto;
+      margin: 0;
+    }
     li button {
       background-color: #e74c3c;
       font-size: 16px;
       padding: 6px 12px;
+    }
+    li button.edit {
+      background-color: #3498db;
+    }
+    li button.star {
+      background-color: #f39c12;
     }
     body.dark li {
       background-color: #222222;
@@ -50,18 +65,21 @@
     <a href="contact.html">संपर्क</a>
   </nav>
 
-  <button id="darkBtn" onclick="toggleDark()">🌙 डार्क मोड</button>
+  <button id="darkBtn" onclick="toggleDark()">डार्क मोड</button>
 
   <h1>मेरी टू-डू लिस्ट</h1>
+  <p id="counter"></p>
   <input type="text" id="taskInput" placeholder="नया काम लिखो">
   <br>
   <button onclick="addTask()">जोड़ो</button>
+  <button onclick="clearDone()">पूरे हुए हटाओ</button>
 
   <ul id="taskList"></ul>
 
   <script src="script.js"></script>
   <script>
     var tasks = [];
+    var editingIndex = -1;
 
     try {
       tasks = JSON.parse(localStorage.getItem("tasks")) || [];
@@ -73,6 +91,16 @@
       localStorage.setItem("tasks", JSON.stringify(tasks));
     }
 
+    function updateCounter() {
+      var left = 0;
+      for (let i = 0; i < tasks.length; i++) {
+        if (!tasks[i].done) {
+          left++;
+        }
+      }
+      document.getElementById("counter").textContent = "बचे हुए काम: " + left;
+    }
+
     function showTasks() {
       var list = document.getElementById("taskList");
       list.innerHTML = "";
@@ -80,14 +108,60 @@
       for (let i = 0; i < tasks.length; i++) {
         var li = document.createElement("li");
 
+        if (editingIndex === i) {
+          var box = document.createElement("input");
+          box.type = "text";
+          box.value = tasks[i].text;
+
+          var ok = document.createElement("button");
+          ok.textContent = "ठीक";
+          ok.className = "edit";
+          ok.addEventListener("click", function () {
+            var newText = box.value.trim();
+            if (newText !== "") {
+              tasks[i].text = newText;
+              saveTasks();
+            }
+            editingIndex = -1;
+            showTasks();
+          });
+
+          li.appendChild(box);
+          li.appendChild(ok);
+          list.appendChild(li);
+          continue;
+        }
+
         var span = document.createElement("span");
-        span.textContent = tasks[i].text;
+        var label = tasks[i].text + (tasks[i].date ? " (" + tasks[i].date + ")" : "");
+        if (tasks[i].important) {
+          label = "★ " + label;
+          span.classList.add("important");
+        }
+        span.textContent = label;
         if (tasks[i].done) {
-          span.className = "done";
+          span.classList.add("done");
         }
         span.addEventListener("click", function () {
           tasks[i].done = !tasks[i].done;
           saveTasks();
+          showTasks();
+        });
+
+        var star = document.createElement("button");
+        star.textContent = "ज़रूरी";
+        star.className = "star";
+        star.addEventListener("click", function () {
+          tasks[i].important = !tasks[i].important;
+          saveTasks();
+          showTasks();
+        });
+
+        var edit = document.createElement("button");
+        edit.textContent = "बदलो";
+        edit.className = "edit";
+        edit.addEventListener("click", function () {
+          editingIndex = i;
           showTasks();
         });
 
@@ -100,9 +174,13 @@
         });
 
         li.appendChild(span);
+        li.appendChild(star);
+        li.appendChild(edit);
         li.appendChild(del);
         list.appendChild(li);
       }
+
+      updateCounter();
     }
 
     function addTask() {
@@ -113,11 +191,25 @@
         return;
       }
 
-      tasks.push({ text: text, done: false });
+      tasks.push({ text: text, done: false, important: false, date: new Date().toLocaleDateString("hi-IN") });
       saveTasks();
       input.value = "";
       showTasks();
     }
+
+    function clearDone() {
+      tasks = tasks.filter(function (t) {
+        return !t.done;
+      });
+      saveTasks();
+      showTasks();
+    }
+
+    document.getElementById("taskInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        addTask();
+      }
+    });
 
     showTasks();
   </script>
