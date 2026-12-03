@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>क्विज़</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    #box { max-width: 400px; margin: 20px auto; }
+    .option { display: block; width: 100%; margin: 8px 0; background-color: #3498db; }
+    .option.right { background-color: #27ae60; }
+    .option.wrong { background-color: #e74c3c; }
+    #question { font-size: 22px; margin: 20px 0; }
+    #timer { font-size: 22px; color: #e67e22; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="todo.html">टू-डू</a>
+  </nav>
+
+  <h1>मेरा क्विज़</h1>
+  <p id="score"></p>
+  <p id="timer"></p>
+
+  <div id="box">
+    <p id="question"></p>
+    <div id="options"></div>
+    <button id="nextBtn" style="display:none">अगला सवाल</button>
+  </div>
+
+  <script>
+    var questions = [
+      { q: "CSS का पूरा नाम क्या है?", options: ["Cascading Style Sheets", "Computer Style System", "Creative Samples Sheet", "Colorful Style Setup"], answer: 0 },
+      { q: "वेबसाइट बनाने का पहला कदम क्या है?", options: ["योजना बनाना", "सीधे कोड चलाना", "इंटरनेट बंद करना", "फ़ोटो खींचना"], answer: 0 },
+      { q: "पाइथन सीखने की शुरुआत किससे होती है?", options: ["बेसिक सिंटैक्स और print से", "डेटाबेस से", "गेम इंजन से", "हार्डवेयर से"], answer: 0 },
+      { q: "सबसे सुंदर पक्षी कौन सा माना जाता है?", options: ["कौआ", "मोर", "गिद्ध", "उल्लू"], answer: 1 },
+      { q: "सबसे सुंदर प्राणी कौन सा माना जाता है?", options: ["मगरमच्छ", "तितली", "छिपकली", "मकड़ी"], answer: 1 },
+      { q: "सबसे खतरनाक देश कौन सा माना जाता है?", options: ["जहाँ युद्ध चल रहा हो", "जहाँ बर्फ़ पड़ती हो", "जहाँ समुद्र हो", "जहाँ पहाड़ हों"], answer: 0 },
+      { q: "सबसे खूबसूरत देश कौन सा माना जाता है?", options: ["स्विट्ज़रलैंड", "कोई नहीं", "सब बराबर", "पता नहीं"], answer: 0 },
+      { q: "इतिहास का सबसे बुद्धिमान इंसान कौन माना जाता है?", options: ["अल्बर्ट आइंस्टीन", "एक आम आदमी", "कोई नहीं", "पता नहीं"], answer: 0 },
+      { q: "गणित की शुरुआत किसने की?", options: ["किसी एक ने नहीं, कई सभ्यताओं ने", "सिर्फ़ न्यूटन ने", "सिर्फ़ गूगल ने", "सिर्फ़ कंप्यूटर ने"], answer: 0 },
+      { q: "स्कूल की शुरुआत किसने की?", options: ["किसी एक ने नहीं, प्राचीन सभ्यताओं में हुई", "आज के शिक्षक ने", "इंटरनेट ने", "किसी कंपनी ने"], answer: 0 },
+      { q: "छुट्टियों की शुरुआत किसने की?", options: ["किसी एक ने नहीं, त्योहारों और आराम से शुरू हुईं", "किसी एक राजा ने", "फ़ोन कंपनी ने", "बच्चों ने"], answer: 0 },
+      { q: "सबसे छोटा प्राणी कौन सा है?", options: ["सूक्ष्म जीव", "हाथी", "शेर", "ऊँट"], answer: 0 },
+      { q: "सबसे बड़ा प्राणी कौन सा है?", options: ["नीली व्हेल", "हाथी", "जिराफ़", "शार्क"], answer: 0 },
+      { q: "सबसे अच्छा झंडा किस देश का माना जाता है?", options: ["भारत", "कोई नहीं", "सब बराबर", "पता नहीं"], answer: 0 },
+      { q: "सबसे ज़्यादा रंग किस देश के झंडे में हैं?", options: ["बेलीज़", "जापान", "कनाडा", "पोलैंड"], answer: 0 },
+      { q: "सबसे होशियार AI कौन सा माना जाता है?", options: ["यह बदलता रहता है, कोई एक पक्का नहीं", "कैलकुलेटर", "टीवी", "रेडियो"], answer: 0 },
+      { q: "पानी का सबसे खतरनाक जानवर कौन सा है?", options: ["खारे पानी का मगरमच्छ", "गोल्डफ़िश", "कछुआ", "बत्तख"], answer: 0 },
+      { q: "ज़मीन पर चलने वाला सबसे खतरनाक प्राणी कौन सा है?", options: ["इंसान", "खरगोश", "गाय", "बकरी"], answer: 0 },
+      { q: "ज़मीन पर सबसे बड़ा जानवर कौन सा है?", options: ["अफ़्रीकी हाथी", "शेर", "भालू", "घोड़ा"], answer: 0 },
+      { q: "सबसे ज़्यादा काटने की ताकत किस प्राणी की है?", options: ["खारे पानी का मगरमच्छ", "बिल्ली", "कुत्ता", "खरगोश"], answer: 0 },
+      { q: "जंगल का सबसे चालाक प्राणी कौन सा माना जाता है?", options: ["लोमड़ी", "भेड़", "गाय", "मेंढक"], answer: 0 },
+      { q: "दूध देने वाला प्राणी कौन सा है?", options: ["गाय", "साँप", "मछली", "मुर्गी"], answer: 0 },
+      { q: "कंप्यूटर की खोज किसने की?", options: ["चार्ल्स बैबेज को जनक माना जाता है", "न्यूटन", "आइंस्टीन", "गांधी"], answer: 0 },
+      { q: "एयर कंडीशनर की खोज किसने की?", options: ["विलिस कैरियर", "थॉमस एडिसन", "न्यूटन", "ग्राहम बेल"], answer: 0 },
+      { q: "टीवी की खोज का श्रेय किसे जाता है?", options: ["जॉन लोगी बेयर्ड", "न्यूटन", "आइंस्टीन", "पास्कल"], answer: 0 },
+      { q: "आग की खोज किसने की?", options: ["किसी एक ने नहीं, प्राचीन मानवों ने", "एडिसन ने", "न्यूटन ने", "आज के वैज्ञानिक ने"], answer: 0 },
+      { q: "पढ़ाई की शुरुआत किसने की?", options: ["किसी एक ने नहीं, प्राचीन सभ्यताओं ने", "इंटरनेट ने", "किसी कंपनी ने", "फ़ोन ने"], answer: 0 },
+      { q: "स्टिकर की शुरुआत सबसे पहले किसने की?", options: ["किसी एक ने नहीं, चिपकने वाले लेबल से शुरू हुआ", "न्यूटन ने", "आइंस्टीन ने", "गांधी ने"], answer: 0 },
+      { q: "सबसे अच्छा खाना कौन सा है?", options: ["यह पसंद पर निर्भर है", "सिर्फ़ पिज़्ज़ा", "सिर्फ़ चॉकलेट", "सिर्फ़ चिप्स"], answer: 0 },
+      { q: "सबसे तेज़ दिमाग वाला प्राणी कौन सा माना जाता है?", options: ["इंसान", "मछली", "मेंढक", "कछुआ"], answer: 0 }
+    ];
+
+    var TIME_LIMIT = 10;
+    var timeLeft = TIME_LIMIT;
+    var timerId = null;
+
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var temp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = temp;
+      }
+      return arr;
+    }
+
+    function prepare() {
+      shuffle(questions);
+      for (let k = 0; k < questions.length; k++) {
+        var item = questions[k];
+        var correctText = item.options[item.answer];
+        shuffle(item.options);
+        item.answer = item.options.indexOf(correctText);
+      }
+    }
+
+    var current = 0;
+    var score = 0;
+    var answered = false;
+
+    function stopTimer() {
+      if (timerId !== null) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      timeLeft = TIME_LIMIT;
+      document.getElementById("timer").textContent = "समय: " + timeLeft;
+      timerId = setInterval(function () {
+        timeLeft--;
+        document.getElementById("timer").textContent = "समय: " + timeLeft;
+        if (timeLeft <= 0) {
+          stopTimer();
+          timeUp();
+        }
+      }, 1000);
+    }
+
+    function timeUp() {
+      if (answered) { return; }
+      answered = true;
+      var item = questions[current];
+      var all = document.getElementById("options").querySelectorAll("button");
+      all[item.answer].classList.add("right");
+      document.getElementById("timer").textContent = "समय खत्म!";
+      document.getElementById("nextBtn").style.display = "inline-block";
+    }
+
+    function showQuestion() {
+      answered = false;
+      var item = questions[current];
+      document.getElementById("question").textContent = (current + 1) + ". " + item.q;
+      document.getElementById("score").textContent = "स्कोर: " + score;
+      document.getElementById("nextBtn").style.display = "none";
+
+      var box = document.getElementById("options");
+      box.innerHTML = "";
+
+      for (let i = 0; i < item.options.length; i++) {
+        var btn = document.createElement("button");
+        btn.textContent = item.options[i];
+        btn.className = "option";
+        btn.addEventListener("click", function () {
+          if (answered) { return; }
+          answered = true;
+          stopTimer();
+
+          var all = box.querySelectorAll("button");
+          all[item.answer].classList.add("right");
+
+          if (i === item.answer) {
+            score++;
+          } else {
+            btn.classList.add("wrong");
+          }
+
+          document.getElementById("score").textContent = "स्कोर: " + score;
+          document.getElementById("nextBtn").style.display = "inline-block";
+        });
+        box.appendChild(btn);
+      }
+
+      startTimer();
+    }
+
+    function showResult() {
+      stopTimer();
+      document.getElementById("timer").textContent = "";
+      document.getElementById("question").textContent = "क्विज़ पूरा! आपका स्कोर: " + score + " / " + questions.length;
+      document.getElementById("options").innerHTML = "";
+      document.getElementById("nextBtn").textContent = "फिर से खेलो";
+      document.getElementById("nextBtn").style.display = "inline-block";
+    }
+
+    document.getElementById("nextBtn").addEventListener("click", function () {
+      if (document.getElementById("nextBtn").textContent === "फिर से खेलो") {
+        current = 0;
+        score = 0;
+        prepare();
+        document.getElementById("nextBtn").textContent = "अगला सवाल";
+        showQuestion();
+        return;
+      }
+
+      current++;
+      if (current < questions.length) {
+        showQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    prepare();
+    showQuestion();
+  </script>
+</body>
+</html>
